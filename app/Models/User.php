@@ -20,22 +20,20 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-'name',
-    'email',
-    'password',
-    'current_gpa',
-    'completed_credit_hours',
-    'total_credit_hours',
-    'academic_year', // أضيفي هذا
-    'university',    
-    'major',
-    'reminder_preferences',
-    'language',
-    'theme',
-    'current_semester',
-    'onboarding_completed',
-    'avatar_url',
-];
+        'name',
+        'email',
+        'password',
+        'current_gpa',
+        'completed_credit_hours',
+        'total_credit_hours',
+        'academic_year',
+        'university',    
+        'major',
+        'reminder_preferences',
+        'current_semester',
+        'onboarding_completed',
+        'avatar_url',
+    ];
 
     /**
      * The attributes that should be hidden for serialization.

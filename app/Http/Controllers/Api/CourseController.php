@@ -23,16 +23,19 @@ class CourseController extends Controller
     public function store(Request $request) 
     {
         $data = $request->validate([
-            'title'          => 'required|string|max:255',
-            'credits'        => 'required|integer|min:1',
-            'status'         => 'required|string|in:planned,current,completed', 
-            'semester_id'    => 'nullable|exists:semesters,id',
-            'code'           => 'nullable|string|max:50',
-            'instructor'     => 'nullable|string|max:255',
-            'duration_weeks' => 'nullable|integer|min:1',
-            'description'    => 'nullable|string',
-            'image_url'      => 'nullable|string',
-            'numeric_grade'  => 'nullable|numeric|min:0|max:100',
+            'title'              => 'required|string|max:255',
+            'credits'            => 'required|integer|min:1',
+            'status'             => 'required|string|in:planned,current,completed',
+            'semester_id'        => 'nullable|exists:semesters,id',
+            'code'               => 'nullable|string|max:50',
+            'instructor'         => 'nullable|string|max:255',
+            'duration_weeks'     => 'nullable|integer|min:1',
+            'description'        => 'nullable|string',
+            'image_url'          => 'nullable|string',
+            'numeric_grade'      => 'nullable|numeric|min:0|max:100',
+            'academic_period'    => 'nullable|string|max:100',
+            'final_grade'        => 'nullable|string|max:20',
+            'is_prior_completed' => 'nullable|boolean',
         ]);
 
         // الحفظ التلقائي مع ربط المادة بالـ user_id الخاص بالطالبة المسجلة
@@ -74,16 +77,19 @@ class CourseController extends Controller
         }
 
         $data = $request->validate([
-            'title'          => 'sometimes|string|max:255',
-            'credits'        => 'sometimes|integer|min:1',
-            'status'         => 'sometimes|string|in:planned,current,completed',
-            'semester_id'    => 'nullable|exists:semesters,id',
-            'code'           => 'nullable|string|max:50',
-            'instructor'     => 'nullable|string|max:255',
-            'duration_weeks' => 'nullable|integer|min:1',
-            'description'    => 'nullable|string',
-            'image_url'      => 'nullable|string',
-            'numeric_grade'  => 'nullable|numeric|min:0|max:100',
+            'title'              => 'sometimes|string|max:255',
+            'credits'            => 'sometimes|integer|min:1',
+            'status'             => 'sometimes|string|in:planned,current,completed',
+            'semester_id'        => 'nullable|exists:semesters,id',
+            'code'               => 'nullable|string|max:50',
+            'instructor'         => 'nullable|string|max:255',
+            'duration_weeks'     => 'nullable|integer|min:1',
+            'description'        => 'nullable|string',
+            'image_url'          => 'nullable|string',
+            'numeric_grade'      => 'nullable|numeric|min:0|max:100',
+            'academic_period'    => 'nullable|string|max:100',
+            'final_grade'        => 'nullable|string|max:20',
+            'is_prior_completed' => 'nullable|boolean',
         ]);
 
         $course->update($data);

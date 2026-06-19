@@ -95,8 +95,6 @@ class AuthController extends Controller
             'completed_credit_hours' => 'nullable|integer',
             'current_gpa' => 'nullable|numeric',
             'reminder_preferences' => 'nullable|array',
-            'theme' => 'nullable|string',
-            'language' => 'nullable|string',
             'current_semester' => 'nullable|integer',
             'onboarding_completed' => 'nullable|boolean',
             'avatar_url' => 'nullable|string',
@@ -127,15 +125,6 @@ class AuthController extends Controller
 
         $user->update($data);
 
-        // إضافة إشعار عند تحديث الملف الشخصي
-        Notification::create([
-            'user_id' => $user->id,
-            'title' => 'Profile Updated',
-            'message' => 'Your settings and profile information have been saved successfully.',
-            'type' => 'success',
-            'target_route' => '/settings'
-        ]);
-
         return response()->json([
             'message' => 'Profile Updated',
             'user' => $user
@@ -153,9 +142,10 @@ class AuthController extends Controller
 
     public function me(Request $request)
     {
+        $user = $request->user();
         return response()->json([
-            'user' => $request->user(),
-            'email_verified' => !is_null($request->user()->email_verified_at),
+            'user' => $user,
+            'email_verified' => !is_null($user->email_verified_at),
         ]);
     }
 
